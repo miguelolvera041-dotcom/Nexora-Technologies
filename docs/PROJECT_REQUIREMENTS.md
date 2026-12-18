@@ -372,70 +372,137 @@ The central Nexora platform must not force every client website to operate as on
 12. Verify security and permissions before exposing client functionality.
 13. Do not treat planned features as completed features.
 
----
-
 ## 9. Initial Development Priority
 
-1. Requirements and planning.
-2. Technical architecture.
-3. Project structure and development environment.
-4. Git version control.
-5. Database and security design.
-6. Authentication and authorization foundations.
-7. Business and client data-isolation testing.
-8. Public business website.
-9. Owner dashboard.
-10. Nexora financial management.
-11. Client intake and project management.
-12. Client portal.
-13. Client Website & Business Management Portal.
-14. Reusable booking, e-commerce, payment, and automation modules.
-15. Integration, security, and recovery testing.
-16. Launch preparation.
+Development will follow a dependency-driven sequence, with security and testing foundations established before building sensitive application functionality.
 
-The sequence may be adjusted when technical dependencies or testing results justify a change.
+### Phase 1 — Planning and Project Foundations
 
----
+1. Finalize project requirements.
+2. Approve technical architecture.
+3. Establish the project folder structure.
+4. Establish Git and private GitHub version control.
+5. Configure and verify the local development environment.
+6. Configure npm workspaces and root package management.
+7. Establish shared package foundations.
+8. Review and approve required dependencies and package versions.
+
+### Phase 2 — Database and Security Foundations
+
+9. Configure the Supabase development environment.
+10. Design and review the PostgreSQL database structure.
+11. Establish version-controlled database migrations.
+12. Configure Supabase Auth.
+13. Implement centralized authorization.
+14. Establish platform and client-business permission boundaries.
+15. Implement business and tenant data isolation.
+16. Configure and test database Row Level Security policies.
+17. Protect server-side credentials and environment variables.
+18. Test security boundaries and unauthorized access.
+
+### Phase 3 — Core Platform Development
+
+19. Build the public Nexora business website.
+20. Build the central platform and owner dashboard foundation.
+21. Implement Nexora financial management.
+22. Implement customer intake and project management.
+23. Implement the Client Portal.
+24. Implement the Client Website & Business Management Portal.
+
+### Phase 4 — Reusable Business Services
+
+25. Develop reusable business services and modules, including business automation.
+26. Implement appointment booking and scheduling.
+27. Implement e-commerce and product management.
+28. Integrate payment providers and notifications.
+29. Implement reporting and analytics.
+
+### Phase 5 — Quality Assurance and Launch
+
+30. Test complete business and client workflows.
+31. Perform authorization and tenant-isolation testing.
+32. Test integrations and failure scenarios.
+33. Test backup and restoration procedures.
+34. Review performance, accessibility, and security.
+35. Prepare production deployment.
+36. Complete final launch readiness checks.
+
+The sequence may be adjusted when technical dependencies, security requirements, or testing results justify a change.
+
+No phase should be considered complete until its required functionality has been implemented, reviewed, and tested.
+
+Features must not be marked as implemented simply because they appear in the development plan.
 
 ## 10. Items Requiring Future Decisions
 
-The following decisions remain open:
+The following decisions remain open and require further evaluation:
 
+### Business and Operations
 - Final business name and availability.
-- Final technology stack approval.
-- Database and hosting configuration.
-- Authentication provider and configuration.
-- Payment processor selection (Stripe, Square, or another suitable provider).
-- Email and notification provider.
-- Hosting and deployment plans.
-- Backup and disaster recovery strategy.
-- Monitoring and security tooling.
-- Legal agreements and policies.
+- Legal agreements, contracts, and business policies.
 - Final service packages and pricing.
 - Contractor and partner procedures.
 
-No provider or integration should be treated as finalized until it has been evaluated and approved.
+### Infrastructure and Hosting
+- Production hosting and deployment provider.
+- Production database configuration and exact PostgreSQL schema.
+- Supabase production configuration.
+- Backup and disaster recovery provider and procedures.
+- Monitoring and security tooling.
 
----
+### Integrations
+- Payment processor selection (Stripe, Square, or another suitable provider).
+- Email and notification provider.
+- External business application integrations.
+- Future integration and automation requirements.
+
+### Technology Validation
+- Exact package versions and dependency compatibility.
+- Final authentication configuration and security settings.
+- Future ORM evaluation, if a demonstrated need arises.
+- Production infrastructure costs and scalability requirements.
+
+### Previously Approved Initial Technology Decisions
+
+The following initial choices have been approved and are no longer open decisions:
+
+- Next.js App Router.
+- TypeScript.
+- Supabase PostgreSQL.
+- Supabase Auth.
+- PostgreSQL Row Level Security (RLS).
+- npm workspaces.
+- Modular monolith architecture.
+- Git and private GitHub version control.
+
+These selections remain subject to implementation testing and configuration validation.
+
+No provider, integration, or production configuration should be treated as finalized until it has been evaluated, documented, and approved.
 
 ## 11. Project Scope Boundaries
 
-The following are separate projects or future work and are not part of the immediate Nexora platform build:
+The following projects and activities are separate from the immediate Nexora platform build or require separate approval:
 
-- Individual client website projects.
-- The giios_cutzz barber website project, which is postponed for a later phase.
-- Standalone SaaS product development unless separately approved.
-- Features that have not passed requirements and architecture review.
+- Individual client website development and deployment projects. These may use approved Nexora shared packages and services but must maintain their own project scope and deployment boundaries.
+- The giios_cutzz barber website project, which is postponed for a later phase and excluded from the immediate build.
+- Standalone SaaS product development unless separately evaluated and approved.
+- Features that have not passed requirements, architecture, security, and scope review.
 
-RevenueLift AI is a separate project and must remain architecturally and operationally separate from Nexora Technologies.
+The Nexora platform itself will include the planned Client Portal, Client Website & Business Management Portal, and reusable business service modules described in this document.
 
----
+RevenueLift AI is a separate project and must remain architecturally, operationally, and financially separate from Nexora Technologies.
+
+Changes to project scope must be documented and reviewed before implementation.
 
 ## 12. Document Status
 
 **Document Status:** Revised Requirements Baseline  
-**Business Name:** Provisional  
-**Implementation Status:** Not Started  
-**Architecture Status:** Pending approval
+**Business Name:** Nexora Technologies (Provisional)
+**Implementation Status:** Not Started
+**Requirements Status:** Revised Baseline Documented
+**Architecture Status:** Revised Baseline Documented
+**Initial Technology Selections:** Approved; validation pending
 
-Important: Features listed in this document are planned requirements, not completed functionality. Implementation must follow the approved technical architecture, development priorities, and testing procedures.
+Important: Features listed in this document are planned requirements, not completed functionality.
+
+Implementation must follow the documented requirements, approved technical architecture, phased development sequence, security requirements, and testing procedures.

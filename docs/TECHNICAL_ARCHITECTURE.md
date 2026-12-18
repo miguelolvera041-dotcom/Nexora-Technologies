@@ -2,10 +2,10 @@
 # Nexora Technologies
 ## Technical Architecture & Development Plan
 
-**Project Status:** Planning  
-**Business Name:** Nexora Technologies (Provisional)  
-**Architecture Approach:** Modular Monolith with Independently Deployable Client Websites  
-**Implementation Status:** Not Started  
+- **Project Status:** Planning
+- **Business Name:** Nexora Technologies (Provisional)
+- **Architecture Approach:** Modular Monolith with Independently Deployable Client Websites
+- **Implementation Status:** Not Started
 **Document Status:** Revised Architecture Baseline
 
 ---
@@ -44,53 +44,35 @@ The overall solution will consist of:
 
 These components must have clearly defined responsibilities.
 
----
-
 # 2. Proposed Technology Stack
 
-The following stack is the current recommended starting point. Individual selections remain subject to validation.
+These are the approved initial technology choices for the Nexora platform. Individual providers and package versions will still be reviewed before installation.
 
-| Area | Proposed Technology | Purpose |
+| Layer | Technology | Decision |
 |---|---|---|
-| Frontend | Next.js | Web application and website framework |
-| Programming Language | TypeScript | Application development |
-| Styling | CSS / Tailwind CSS | Interface styling |
-| Backend | Next.js server-side functionality | Server operations and business logic |
-| Database | PostgreSQL through Supabase | Persistent application data |
-| Authentication | Supabase Auth | User authentication |
-| Authorization | Server-side permission checks and Supabase RLS | Access control |
-| Database Access | Supabase client and approved server-side access | Database operations |
-| ORM | Not initially selected | Evaluate only if justified |
-| Version Control | Git | Source control |
-| Repository | GitHub | Remote source code management |
-| Hosting | Vercel or another suitable provider | Application deployment |
-| Payments | Stripe / Square evaluation | Payment processing |
-| Email | Provider to be evaluated | Transactional email |
-| Monitoring | Provider to be evaluated | Application health and errors |
+| Frontend | Next.js App Router | Selected |
+| Programming Language | TypeScript | Selected |
+| Styling | CSS Modules / CSS | Initial approach |
+| Backend | Next.js server-side functionality | Selected |
+| Database | Supabase PostgreSQL | Selected |
+| Database Client | Supabase JavaScript client | Initial approach |
+| Authentication | Supabase Auth | Selected |
+| Server-Side Authentication | `@supabase/ssr` | Version to verify |
+| Database Security | PostgreSQL Row Level Security (RLS) | Required |
+| Workspace | npm workspaces | Selected |
+| Architecture | Modular Monolith | Selected |
+| Version Control | Git and private GitHub repository | Established |
+| Development Environment | Visual Studio Code | Established |
 
-## 2.1 Technology Selection Principles
+### Technology Selection Notes
 
-- Prefer technologies with reliable documentation and active maintenance.
-- Avoid adding dependencies without a clear purpose.
-- Avoid maintaining multiple tools that perform the same function.
-- Keep provider-specific functionality isolated where practical.
-- Evaluate commercial pricing before production deployment.
-- Do not store secrets in source code.
-- Do not commit environment files containing credentials.
-
-## 2.2 Supabase and Database Strategy
-
-Supabase is the proposed starting platform because it provides PostgreSQL, authentication, and row-level security capabilities within one integrated service.
-
-PostgreSQL will be the primary relational database.
-
-Database access must follow approved security boundaries.
-
-Prisma or another ORM will not be installed automatically. It may be evaluated later if it solves a demonstrated development or maintenance problem.
-
-Database migrations must be tracked and version-controlled.
-
----
+- Prisma ORM is deferred and will not be installed initially.
+- Tailwind CSS remains optional and will only be introduced if it provides a clear benefit.
+- Supabase client libraries will provide the initial database integration.
+- Authentication and authorization must be enforced server-side.
+- Database access must follow the approved Row Level Security policies.
+- Package versions must be reviewed and recorded before installation.
+- Payment, hosting, email, monitoring, and backup providers remain subject to separate evaluation.
 
 # 3. Overall Application Architecture
 
@@ -286,7 +268,7 @@ Authentication verifies who the user is.
 
 Authorization determines what the user is permitted to access and perform.
 
-Supabase Auth is the proposed authentication provider.
+Supabase Auth is the selected initial authentication provider.
 
 Use established authentication libraries and provider-supported security practices rather than building a custom authentication system from scratch.
 
@@ -842,54 +824,90 @@ Do not begin production deployment before the application has passed required te
 
 ---
 
+
 # 18. Implementation Sequence
 
-The proposed implementation sequence is:
+The approved initial implementation sequence is:
 
-1. Finalize requirements.
+### Phase 1 — Planning and Project Foundations
+
+1. Finalize project requirements.
 2. Approve technical architecture.
-3. Create project folder structure.
-4. Establish Git and GitHub.
-5. Configure the local development environment.
-6. Design database structure.
-7. Establish authentication.
-8. Establish centralized authorization.
-9. Implement business and tenant isolation.
-10. Test security boundaries.
-11. Build the public Nexora website.
-12. Build the owner dashboard foundation.
-13. Implement Nexora financial management.
-14. Implement client intake and project management.
-15. Implement the Client Portal.
-16. Implement the Client Website & Business Management Portal.
-17. Develop reusable business services.
-18. Integrate payments and notifications.
-19. Test complete workflows.
-20. Test backup and restoration.
-21. Prepare production deployment.
+3. Establish the project folder structure.
+4. Establish Git and the private GitHub repository.
+5. Configure and verify the local development environment.
+6. Configure npm workspaces and root package management.
+7. Establish shared package foundations.
+8. Review and approve required dependencies and package versions.
 
-Dependencies and test results may justify adjustments to this order.
+### Phase 2 — Database and Security Foundations
 
----
+9. Configure the Supabase development environment.
+10. Design and review the PostgreSQL database structure.
+11. Establish version-controlled database migrations.
+12. Configure Supabase Auth.
+13. Implement centralized authorization.
+14. Establish platform and client-business permission boundaries.
+15. Implement business and tenant isolation.
+16. Configure and test database Row Level Security policies.
+17. Protect server-side credentials and environment variables.
+18. Test security boundaries and unauthorized access.
+
+### Phase 3 — Core Platform Development
+
+19. Build the public Nexora website.
+20. Build the central platform and owner dashboard foundation.
+21. Implement Nexora financial management.
+22. Implement customer intake and project management.
+23. Implement the Client Portal.
+24. Implement the Client Website & Business Management Portal.
+
+### Phase 4 — Reusable Business Services
+
+25. Develop reusable business services and modules, including business automation.
+26. Implement appointment booking and scheduling.
+27. Implement e-commerce and product management.
+28. Integrate payment providers and notifications.
+29. Implement reporting and analytics.
+
+### Phase 5 — Quality Assurance and Launch
+
+30. Test complete business and client workflows.
+31. Perform authorization and tenant-isolation testing.
+32. Test integrations and failure scenarios.
+33. Test backup and restoration procedures.
+34. Review performance, accessibility, and security.
+35. Prepare production deployment.
+36. Complete final launch readiness checks.
+
+Dependencies, security requirements, and test results may justify adjustments to this order.
+
+No phase should be considered complete until its required functionality has been implemented, reviewed, and tested.
+
+
 
 # 19. Open Technical Decisions
 
-The following remain subject to review:
+The following decisions remain subject to review and approval:
 
 - Final business name.
-- Final hosting provider.
+- Production hosting provider.
 - Payment provider.
 - Email provider.
 - Monitoring provider.
 - Backup and disaster recovery provider.
-- Exact database schema.
-- Final authentication configuration.
-- ORM decision.
-- Integration strategy.
-- Commercial hosting budget.
-- Production security requirements.
+- Exact PostgreSQL database schema.
+- Final Supabase Auth configuration and security settings.
+- Future ORM evaluation, if a demonstrated need arises.
+- External integration strategy and provider selection.
+- Commercial hosting and infrastructure budget.
+- Production security and compliance requirements.
 
-No open decision should be treated as finalized without documentation.
+The initial technology stack has been selected, but package versions, configurations, and production deployment details must be validated before implementation.
+
+Decisions must be documented before they are treated as finalized.
+
+Previously approved decisions should not be reopened without a clear technical, operational, security, or financial reason.
 
 ---
 
@@ -898,30 +916,128 @@ No open decision should be treated as finalized without documentation.
 Before implementing a major feature:
 
 1. Review the applicable requirements.
-2. Confirm the feature's purpose.
+2. Confirm the feature's purpose and expected business value.
 3. Identify its dependencies.
 4. Determine which existing modules it affects.
-5. Check for duplicated functionality.
-6. Review security implications.
-7. Document the proposed design.
-8. Approve the implementation approach.
+5. Check for duplicated or overlapping functionality.
+6. Review security, privacy, and data-isolation implications.
+7. Document the proposed design and implementation approach.
+8. Review and approve the implementation approach before coding.
 
-Architecture changes must be documented.
+During and after implementation:
 
-Existing functionality must not be rewritten or replaced without reviewing its impact.
+1. Review existing files and functionality before making changes.
+2. Implement changes in controlled, clearly defined stages.
+3. Test affected functionality and related dependencies.
+4. Review errors, security implications, and unintended side effects.
+5. Fix related issues together when appropriate.
+6. Document completed changes, dependencies, and important decisions.
+7. Update project status only after implementation and testing are verified.
 
----
+Architecture changes must be documented and reviewed before they are introduced.
+
+Existing functionality must not be rewritten, removed, or replaced without reviewing its impact and preserving required behavior.
+
+Changes must not be considered complete until the affected functionality has been tested and reviewed.
+
 
 # 21. Project Status
 
-**Architecture:** Proposed baseline  
-**Requirements:** Revised baseline  
-**Technology Stack:** Proposed, pending validation  
-**Application Code:** Not Started  
-**Database:** Not Created  
-**Authentication:** Not Implemented  
-**Deployment:** Not Configured
+- **Business Name:** Nexora Technologies (Provisional)
+- **Requirements:** Revised baseline documented
+- **Technical Architecture:** Revised baseline documented
+- **Technology Stack:** Initial selections approved; validation pending
+- **Project Folder Structure:** Established
+- **Git Repository:** Initialized
+- **GitHub Repository:** Private repository created and connected
+- **Initial Git Commit:** Completed
+- **Node.js:** Installed and verified
+- **npm:** Installed and verified
+- **Development Environment:** Configured
+- **npm Workspaces:** Not Configured
+- **Supabase:** Not Configured
+- **Database:** Not Created
+- **Authentication:** Not Implemented
+- **Application Code:** Not Started
+- **Deployment:** Not Configured
 
-The project is currently in the planning and architecture phase.
+The project remains in the planning and architecture validation phase.
 
-Implementation may begin only after the requirements and architecture have been reviewed for consistency and the next development steps have been approved.
+Existing documentation and project foundations must be reviewed for consistency before application development begins.
+
+Implementation must follow the approved architecture, documented dependencies, security requirements, and phased development sequence.
+
+# 22. Project Workspace Architecture
+
+The Nexora platform will use an npm workspace structure to organize the central application and reusable shared packages.
+
+The initial workspace will use a modular monolith architecture.
+
+## 22.1 Root Project Structure
+
+```text
+Web_Design_Business/
+├── apps/
+│   └── platform/
+│       └── package.json
+├── packages/
+│   └── shared/
+│       └── package.json
+├── docs/
+├── supabase/
+│   └── migrations/
+├── scripts/
+├── tests/
+├── package.json
+├── package-lock.json
+└── .gitignore
+```
+
+## 22.2 Workspace Responsibilities
+
+| Directory | Responsibility |
+|---|---|
+| apps/platform | Main Nexora Next.js application |
+| packages/shared | Reusable types, utilities, and shared code |
+| docs | Project requirements and technical documentation |
+| supabase/migrations | Version-controlled database migrations |
+| scripts | Development and maintenance scripts |
+| tests | Shared and integration testing |
+
+## 22.3 Root Package Management
+
+The root package-lock.json will maintain dependency version consistency across the npm workspace. It will be generated and maintained by npm and must not be manually edited.
+
+## 22.4 Workspace Package Requirements
+
+- The root package.json must define the npm workspaces.
+- Each application and shared package must have its own package.json.
+- The root package-lock.json must manage the workspace dependency tree.
+- Shared packages must define clear package names and exports.
+- TypeScript configuration must support the workspace structure.
+- Dependencies must be installed and maintained at the appropriate workspace level.
+
+
+## 22.5 Application Separation
+
+The central Nexora platform and independently deployable client websites must remain architecturally separate.
+
+Client websites may reuse approved shared packages, but they must not be forced into the central platform's deployment or release process.
+
+## 22.6 Shared Package Governance
+
+Shared packages must contain reusable functionality with clearly defined responsibilities.
+
+Avoid placing business-specific logic, private credentials, or unrelated application functionality into shared packages.
+
+Changes to shared packages must be tested against applications that depend on them.
+
+## 22.7 Workspace Security and Maintenance
+
+- Keep environment variables and secrets out of version control.
+- Review dependencies before installation.
+- Use the root lockfile consistently.
+- Document important package and architecture decisions.
+- Test shared functionality before integrating it into the platform.
+- Keep independently deployable client projects isolated.
+- Maintain a safe .env.example template containing required variable names but no actual credentials.
