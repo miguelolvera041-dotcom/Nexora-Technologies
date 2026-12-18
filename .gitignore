@@ -48,3 +48,6 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+*.tsbuildinfo
+apps/platform/AGENTS.md
